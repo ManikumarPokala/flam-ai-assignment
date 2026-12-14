@@ -1,0 +1,40 @@
+{
+  "a b": {
+    "tokens": 2,
+    "literal": 2,
+    "whitespace": 2
+  },
+  "a  b": {
+    "tokens": 3,
+    "literal": 3,
+    "whitespace": 2
+  },
+  "a\tb": {
+    "tokens": 3,
+    "literal": 1,
+    "whitespace": 2
+  },
+  "a\u00a0b": {
+    "tokens": 3,
+    "literal": 1,
+    "whitespace": 2
+  },
+  "\u00e9": {
+    "raw_ids": [
+      2634
+    ],
+    "nfc_ids": [
+      2634
+    ]
+  },
+  "e\u0301": {
+    "raw_ids": [
+      68,
+      136,
+      223
+    ],
+    "nfc_ids": [
+      2634
+    ]
+  }
+}

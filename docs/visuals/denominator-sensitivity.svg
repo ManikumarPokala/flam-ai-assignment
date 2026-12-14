@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="936" viewBox="0 0 1360 936" role="img" aria-labelledby="title desc">
+  <title id="title">The Tamil-to-English ratio depends on the denominator</title>
+  <desc id="desc">Three pooled text rates describe segmentation. The ratio of mean tokens per matched request estimates relative input volume.</desc>
+  <!-- Rebuild with python3 -B docs/presentation/tokenizers_visuals.py -->
+  <rect x="0" y="0" width="1360" height="936" fill="#FFFFFF" />
+  <rect x="0" y="0" width="1360" height="159" fill="#102941" />
+  <text x="52" y="40" fill="#89E4CA" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">FLAM   /   PART A     •     MASSIVE 1.1   /   2,974 MATCHED REQUESTS PER LANGUAGE</text>
+  <text x="50" y="97" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" text-anchor="start">The Tamil-to-English ratio depends on the denominator</text>
+  <text x="52" y="135" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">XLM-R input tokens per unit in Tamil divided by the same rate in English. A ratio of 1× means equal rates.</text>
+  <text x="52" y="214" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" text-anchor="start">Descriptive text measures</text>
+  <text x="52" y="249" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start">Total tokens divided by each language’s unit count</text>
+  <text x="590" y="248" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle">0</text>
+  <text x="745" y="248" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle">0.5×</text>
+  <text x="900" y="248" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle">1×</text>
+  <text x="1055" y="248" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle">1.5×</text>
+  <text x="1210" y="248" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle">2×</text>
+  <rect x="38" y="607" width="1284" height="154" fill="#DEF5ED" />
+  <text x="52" y="642" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start">Primary workload metric</text>
+  <rect x="590" y="263" width="1" height="480" fill="#CFDCE4" />
+  <rect x="900" y="263" width="2" height="480" fill="#7893A1" />
+  <rect x="1210" y="263" width="1" height="480" fill="#CFDCE4" />
+  <text x="52" y="302" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Tokens per whitespace word</text>
+  <text x="52" y="333" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start">Counts nonempty fields separated by whitespace.</text>
+  <rect x="590" y="294" width="529.341093" height="24" fill="#436794" id="bar-words" />
+  <text x="1130.3410925238027" y="314" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" id="value-words">1.71×</text>
+  <text x="52" y="410" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Tokens per Unicode code point</text>
+  <text x="52" y="441" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start">Counts individual code points, including spaces.</text>
+  <rect x="590" y="402" width="332.816538" height="24" fill="#436794" id="bar-codepoints" />
+  <text x="933.8165378226493" y="422" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" id="value-codepoints">1.07×</text>
+  <text x="52" y="518" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Tokens per extended grapheme cluster</text>
+  <text x="52" y="549" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start">Groups base characters with marks, including accents.</text>
+  <rect x="590" y="510" width="528.185770" height="24" fill="#436794" id="bar-graphemes" />
+  <text x="1129.1857704145314" y="530" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" id="value-graphemes">1.70×</text>
+  <text x="52" y="687" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Mean tokens per matched request</text>
+  <text x="52" y="718" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start">Gives every paired request ID equal weight.</text>
+  <rect x="590" y="679" width="404.696621" height="24" fill="#007564" id="bar-n" />
+  <text x="1005.6966207445249" y="699" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" id="value-n">1.31×</text>
+  <text x="52" y="747" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start" id="request-ci">Paired 95% CI   1.289× to 1.321×</text>
+  <text x="52" y="805" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">Tamil has 15,510 whitespace words versus 20,287 in English. The smaller divisor amplifies the per-word gap.</text>
+  <text x="52" y="844" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Use the request ratio to estimate input volume for this task mix. Localized wording can vary across languages.</text>
+  <text x="52" y="883" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Only the request ratio has a paired interval here. Code points and grapheme clusters include spaces.</text>
+  <text x="52" y="913" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Part A results   /   tokenizer_comparison.csv, language_summary.csv and paired_statistics.json</text>
+</svg>

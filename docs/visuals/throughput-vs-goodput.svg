@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1190" viewBox="0 0 1360 1190" role="img" aria-labelledby="title desc">
+  <title id="title">Reported throughput and generated goodput on one NVIDIA L4</title>
+  <desc id="desc">Long-context rates peak at batch 24. Generated output change to batch 48 is −19.2%. At batch 16 the longer workload changes total throughput by +48.5% and output by −44.3%.</desc>
+  <!-- Supplementary figure. Rebuild with python3 -B docs/presentation/throughput.py -->
+  <rect x="0" y="0" width="1360" height="1190" fill="#FFFFFF" />
+  <rect x="0" y="0" width="1360" height="152" fill="#102941" />
+  <text x="54" y="39" fill="#89E4CA" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">FLAM   /   PART B     •     NVIDIA L4   /   24 GB</text>
+  <text x="52" y="96" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="47" font-weight="700" text-anchor="start">When total throughput rises but output falls</text>
+  <text x="54" y="131" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">FLM-4B-Instruct on one GPU. Each batch contains simultaneous requests of equal length.</text>
+  <rect x="54" y="181" width="30" height="17" fill="#436794" />
+  <text x="97" y="197" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start">Reported total (prompt + generated tokens/s)</text>
+  <rect x="710" y="181" width="30" height="17" fill="#007564" />
+  <text x="753" y="197" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start">Calculated goodput (generated tokens/s)</text>
+  <text x="54" y="260" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" text-anchor="start">01    Long-context batch sweep</text>
+  <text x="54" y="296" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Each request uses 3,584 prompt tokens and 512 generated tokens. Output accounts for one eighth of the total.</text>
+  <rect x="42" y="565" width="1276" height="67" fill="#DDF5ED" />
+  <text x="54" y="345" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Batch size</text>
+  <rect x="277" y="355" width="1" height="414" fill="#42586B" />
+  <text x="277" y="345" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">0</text>
+  <rect x="427" y="355" width="1" height="414" fill="#D9E2E9" />
+  <text x="427" y="345" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">300</text>
+  <rect x="577" y="355" width="1" height="414" fill="#D9E2E9" />
+  <text x="577" y="345" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">600</text>
+  <rect x="727" y="355" width="1" height="414" fill="#D9E2E9" />
+  <text x="727" y="345" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">900</text>
+  <rect x="877" y="355" width="1" height="414" fill="#D9E2E9" />
+  <text x="877" y="345" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">1,200</text>
+  <rect x="1027" y="355" width="1" height="414" fill="#D9E2E9" />
+  <text x="1027" y="345" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">1,500</text>
+  <rect x="1177" y="355" width="1" height="414" fill="#D9E2E9" />
+  <text x="1177" y="345" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">1,800</text>
+  <text x="1298" y="345" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="end">tok/s</text>
+  <text x="54" y="393" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">4</text>
+  <rect x="277" y="362" width="282.700000" height="20" fill="#436794" id="bar-sweep-3584-4-0" />
+  <text x="571.7" y="379" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" id="value-sweep-3584-4-0">565.4</text>
+  <rect x="277" y="388" width="35.334714" height="20" fill="#007564" id="bar-sweep-3584-4-1" />
+  <text x="324.33471359558314" y="405" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" id="value-sweep-3584-4-1">70.67</text>
+  <text x="54" y="464" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">8</text>
+  <rect x="277" y="433" width="451.300000" height="20" fill="#436794" id="bar-sweep-3584-8-0" />
+  <text x="740.3" y="450" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" id="value-sweep-3584-8-0">902.6</text>
+  <rect x="277" y="459" width="56.418733" height="20" fill="#007564" id="bar-sweep-3584-8-1" />
+  <text x="345.41873278236915" y="476" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" id="value-sweep-3584-8-1">112.84</text>
+  <text x="54" y="535" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">16</text>
+  <rect x="277" y="504" width="655.700000" height="20" fill="#436794" id="bar-sweep-3584-16-0" />
+  <text x="944.7" y="521" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" id="value-sweep-3584-16-0">1311.4</text>
+  <rect x="277" y="530" width="81.969182" height="20" fill="#007564" id="bar-sweep-3584-16-1" />
+  <text x="370.9691815089053" y="547" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" id="value-sweep-3584-16-1">163.94</text>
+  <text x="54" y="606" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">24</text>
+  <text x="105" y="605" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start">Observed peak</text>
+  <rect x="277" y="575" width="803.700000" height="20" fill="#436794" id="bar-sweep-3584-24-0" />
+  <text x="1092.7" y="592" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" id="value-sweep-3584-24-0">1607.4</text>
+  <rect x="277" y="601" width="100.457816" height="20" fill="#007564" id="bar-sweep-3584-24-1" />
+  <text x="389.4578155657292" y="618" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" id="value-sweep-3584-24-1">200.92</text>
+  <text x="54" y="677" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">32</text>
+  <rect x="277" y="646" width="692.000000" height="20" fill="#436794" id="bar-sweep-3584-32-0" />
+  <text x="981.0" y="663" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" id="value-sweep-3584-32-0">1384.0</text>
+  <rect x="277" y="672" width="86.495618" height="20" fill="#007564" id="bar-sweep-3584-32-1" />
+  <text x="375.49561820293525" y="689" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" id="value-sweep-3584-32-1">172.99</text>
+  <text x="54" y="748" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">48</text>
+  <rect x="277" y="717" width="649.250000" height="20" fill="#436794" id="bar-sweep-3584-48-0" />
+  <text x="938.25" y="734" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" id="value-sweep-3584-48-0">1298.5</text>
+  <rect x="277" y="743" width="81.157123" height="20" fill="#007564" id="bar-sweep-3584-48-1" />
+  <text x="370.1571230433921" y="760" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" id="value-sweep-3584-48-1">162.31</text>
+  <text x="54" y="815" fill="#A73726" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" text-anchor="start">−19.2%</text>
+  <text x="188" y="813" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">Generated goodput fell from 200.92 to 162.31 tok/s as batch size doubled from 24 to 48.</text>
+  <rect x="54" y="841" width="1250" height="2" fill="#D9E2E9" />
+  <text x="54" y="889" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700" text-anchor="start">02    Two workloads at batch 16</text>
+  <text x="785" y="887" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Total  +48.5%</text>
+  <text x="1030" y="887" fill="#A73726" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" text-anchor="start">Goodput  −44.3%</text>
+  <text x="54" y="938" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Prompt / output tokens</text>
+  <rect x="277" y="948" width="1" height="134" fill="#42586B" />
+  <text x="277" y="938" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">0</text>
+  <rect x="427" y="948" width="1" height="134" fill="#D9E2E9" />
+  <text x="427" y="938" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">300</text>
+  <rect x="577" y="948" width="1" height="134" fill="#D9E2E9" />
+  <text x="577" y="938" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">600</text>
+  <rect x="727" y="948" width="1" height="134" fill="#D9E2E9" />
+  <text x="727" y="938" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">900</text>
+  <rect x="877" y="948" width="1" height="134" fill="#D9E2E9" />
+  <text x="877" y="938" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">1,200</text>
+  <rect x="1027" y="948" width="1" height="134" fill="#D9E2E9" />
+  <text x="1027" y="938" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">1,500</text>
+  <rect x="1177" y="948" width="1" height="134" fill="#D9E2E9" />
+  <text x="1177" y="938" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">1,800</text>
+  <text x="1298" y="938" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="end">tok/s</text>
+  <text x="54" y="987" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">512 / 256</text>
+  <rect x="277" y="956" width="441.600000" height="20" fill="#436794" id="bar-compare-512-16-0" />
+  <text x="730.6" y="973" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" id="value-compare-512-16-0">883.2</text>
+  <rect x="277" y="982" width="147.232207" height="20" fill="#007564" id="bar-compare-512-16-1" />
+  <text x="436.23220704529115" y="999" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" id="value-compare-512-16-1">294.46</text>
+  <text x="54" y="1057" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">3,584 / 512</text>
+  <rect x="277" y="1026" width="655.700000" height="20" fill="#436794" id="bar-compare-3584-16-0" />
+  <text x="944.7" y="1043" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" id="value-compare-3584-16-0">1311.4</text>
+  <rect x="277" y="1052" width="81.969182" height="20" fill="#007564" id="bar-compare-3584-16-1" />
+  <text x="370.9691815089053" y="1069" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="start" id="value-compare-3584-16-1">163.94</text>
+  <text x="54" y="1120" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start">Both lengths change. These runs cannot isolate the effect of prompt length or establish a cause.</text>
+  <text x="54" y="1161" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Sources: bench/bench_log.csv and partB/results/runs.csv. Goodput = requests × output tokens per request ÷ wall seconds.</text>
+</svg>

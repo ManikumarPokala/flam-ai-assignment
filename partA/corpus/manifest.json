@@ -1,0 +1,35 @@
+{
+  "files": {
+    "en-US": {
+      "url": "https://huggingface.co/datasets/AmazonScience/massive/resolve/ed58ac423a2f4121720918bf5301577edce4ffd3/en-US/test/0000.parquet",
+      "sha256": "c418da9a5f3a7425b5cf44941bcea032a31040dbda2da85e0dd9323785c7731e",
+      "bytes": 191261,
+      "rows": 2974,
+      "nfc_changed": 0
+    },
+    "hi-IN": {
+      "url": "https://huggingface.co/datasets/AmazonScience/massive/resolve/ed58ac423a2f4121720918bf5301577edce4ffd3/hi-IN/test/0000.parquet",
+      "sha256": "f09ebfb9519169e5920785a1d6225d5d352c7de4a002235af99765147d219875",
+      "bytes": 299100,
+      "rows": 2974,
+      "nfc_changed": 114
+    },
+    "kn-IN": {
+      "url": "https://huggingface.co/datasets/AmazonScience/massive/resolve/ed58ac423a2f4121720918bf5301577edce4ffd3/kn-IN/test/0000.parquet",
+      "sha256": "cc31c39e6c421d423ba1bb858e2943997e6170b28051925c5ca81ad7d261723d",
+      "bytes": 308771,
+      "rows": 2974,
+      "nfc_changed": 28
+    },
+    "ta-IN": {
+      "url": "https://huggingface.co/datasets/AmazonScience/massive/resolve/ed58ac423a2f4121720918bf5301577edce4ffd3/ta-IN/test/0000.parquet",
+      "sha256": "8b308250f0a45b25beebb5ad10371171fe955af9f1ece75d224808481f6e0516",
+      "bytes": 326236,
+      "rows": 2974,
+      "nfc_changed": 19
+    }
+  },
+  "sha256": "f6052ce65e92931aeecdb9eaabeeab403ca9dcec488c3a4a3da377edc9ff9770",
+  "scenarios": 18,
+  "intents": 59
+}

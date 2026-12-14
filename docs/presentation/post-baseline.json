@@ -1,0 +1,44 @@
+{
+  "algorithm": "SHA-256",
+  "scope": "Phase 2 integrity migration",
+  "replacements": {
+    "README.md": {
+      "before": "99eb993f1fdb19267337e59e28e68d4e1b2321045a1473235cc2586ab1c32942",
+      "archive": "docs/presentation/baseline/README.md.txt",
+      "after": "f82beb579426d1b2d57d801ecfbf9dac56a7b9f2232f1a6a309dd61c16811685",
+      "reason": "Promote reviewed overview, correct relative links and preserve reproduction guidance."
+    },
+    "AI_USAGE.md": {
+      "before": "c5828ce3e876708a09017eae4e3f50b506c9be28fceb495d9a168e6e50e520df",
+      "archive": "docs/presentation/baseline/AI_USAGE.md.txt",
+      "after": "03428c26bb71ead8f69cdc4cfb9f9d6b38a6edf10da69f8673c51031c17e3e70",
+      "reason": "Consolidate AI assistance, corrections and verification limits."
+    }
+  },
+  "previous_supplement_hashes": {
+    "docs/evidence-index.md": "9d0db17335ed4f51c9c8db554530944bec9bff903d2278ef234d529a00869965",
+    "docs/presentation/conversational_strategy.py": "d2a45dd02324febb11cd2d458f658a4d3befb64a7e432477c24e43a29f0ad36c",
+    "docs/presentation/l4_capacity.py": "db1143c82bbcf1807d1e5e9cd609f5add42ee2d7032789e4b19d3e33f0a8354e",
+    "docs/presentation/throughput.py": "13d25b98a4fc3ee27174b293ec97be3f65bea3bfdb4a8c88929bd0366563957a",
+    "docs/presentation/tokenizers_visuals.py": "59529d1c8f515136d0c304abf44dbc1ec49af9c1ec880f3eb7b7924406d0544a"
+  },
+  "supplements": {
+    "docs/decision-log.md": "3601a5e31852031f5a1fd975e3c5aae4bf5118d2f400a53dd4c4d18c2ef7c44a",
+    "docs/defense-guide.md": "35d4f7a1be986586694466d0c23e8dcc374e0a79c9dbf64f69672ff066c453ba",
+    "docs/evidence-index.md": "2eeaf1bc2b5c5dd6786e5ef9c472b6648b2592f08fc7e137d8f04031e72d146d",
+    "docs/integrity.md": "41a9cd46b421a35601477b076721cc9a985fc85da668f8a449765abac8592989",
+    "docs/limitations.md": "48257a4d53e224a8e0c1feebff4b7c931e6e097f659a923dd96cc356bdd12897",
+    "docs/presentation/conversational_strategy.py": "932f411f9639d11deab1ac8d0a17c1958e2f3353bccd5bd9af2a50823e69ac78",
+    "docs/presentation/l4_capacity.py": "760918b92e4d6b9e52fb69d6689bf93648c66d13230fe1606173fc66538bfe1a",
+    "docs/presentation/proposed-readme.md": "1b63371d96ac2e9ee03d4b41525038550bd89736c65f960b47301d31ce50689c",
+    "docs/presentation/throughput.py": "05be443dd7d3d503758b839c57f200db5c0baf76df542decb3ecb1328b5019f1",
+    "docs/presentation/tokenizers_visuals.py": "b2f28357ba1cec5de1d21c0613b5838a3e6ca4705cbe932d06b3f17383d530d6",
+    "docs/visual-summary.md": "93b30db29b342f83079800c79ff742ad9172fffe70d3976cfb4a2d6a5537ba0d",
+    "docs/visuals/conversational-strategy.svg": "f0d84f481c3ccea0364736b412ca32274a4764076f544bc0849a4090d1549331",
+    "docs/visuals/denominator-sensitivity.svg": "b0c33c69d85f655e7232866d4df7fd4915ebeff1cdb726ce22291a70de6ba04a",
+    "docs/visuals/kv-cache-capacity.svg": "0da9fd0dfee56649fe06d0ac3e3c7b41a1b738193b6d084277a0d4f9ce59ad91",
+    "docs/visuals/throughput-vs-goodput.svg": "60f19aa166f39f4d7450b750acf436808f64ea7f1b4d2f4b8747dcc10fa92617",
+    "docs/visuals/tokenizer-comparison.svg": "2d9d58d51c202c7f70cdfccaabfdbf3ce86d9781b7b273a2c30e8461ac214d65"
+  },
+  "verifier_masked_sha256": "b06dea26d8765597fd10a49689dedd6222776f30701a6c9dcf3be640759a1f81"
+}

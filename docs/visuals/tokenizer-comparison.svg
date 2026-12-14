@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="925" viewBox="0 0 1360 925" role="img" aria-labelledby="title desc">
+  <title id="title">XLM-R uses fewer tokens for Hindi, Kannada and Tamil</title>
+  <desc id="desc">GPT-2 uses fewer tokens for English. Relative changes compare XLM-R with GPT-2 within each locale.</desc>
+  <!-- Rebuild with python3 -B docs/presentation/tokenizers_visuals.py -->
+  <rect x="0" y="0" width="1360" height="925" fill="#FFFFFF" />
+  <rect x="0" y="0" width="1360" height="159" fill="#102941" />
+  <text x="52" y="40" fill="#89E4CA" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">FLAM   /   PART A     •     MASSIVE 1.1   /   2,974 MATCHED REQUESTS PER LANGUAGE</text>
+  <text x="50" y="97" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" text-anchor="start">XLM-R uses fewer tokens for Hindi, Kannada and Tamil</text>
+  <text x="52" y="135" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="start">Mean input tokens per matched request. Each pair shares a zero baseline and a linear scale.</text>
+  <rect x="52" y="191" width="26" height="18" fill="#436794" />
+  <text x="92" y="209" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">GPT-2   /   byte-level BPE</text>
+  <text x="92" y="241" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start">tiktoken 0.14.0   •   50,257 vocabulary entries</text>
+  <rect x="688" y="191" width="26" height="18" fill="#007564" />
+  <text x="728" y="209" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">XLM-R   /   SentencePiece Unigram</text>
+  <text x="728" y="241" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="start">tokenizers 0.23.3   •   250,002 entries   •   revision e73636d4</text>
+  <text x="52" y="302" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="start">Language</text>
+  <text x="205" y="282" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" text-anchor="start">Tokens per request</text>
+  <text x="1305" y="281" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" text-anchor="end">XLM-R vs GPT-2</text>
+  <text x="1305" y="308" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="end">Change and 95% CI</text>
+  <text x="205.0" y="310" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle">0</text>
+  <text x="335.0" y="310" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle">20</text>
+  <text x="465.0" y="310" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle">40</text>
+  <text x="595.0" y="310" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle">60</text>
+  <text x="725.0" y="310" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle">80</text>
+  <text x="855.0" y="310" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle">100</text>
+  <text x="985.0" y="310" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle">120</text>
+  <rect x="42" y="325" width="1276" height="98" fill="#EFF4F7" />
+  <text x="53" y="371" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">English</text>
+  <text x="53" y="396" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">en-US</text>
+  <rect x="204" y="332" width="1" height="84" fill="#42586B" />
+  <rect x="205" y="342" width="49.123739" height="24" fill="#436794" id="bar-en-US0" />
+  <text x="265.12373907195695" y="362" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" id="value-en-US0">7.56</text>
+  <rect x="205" y="381" width="52.194519" height="24" fill="#007564" id="bar-en-US1" />
+  <text x="268.19451916610626" y="401" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" id="value-en-US1">8.03</text>
+  <text x="1305" y="368" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="end" id="delta-en-US">+6.25%</text>
+  <text x="1305" y="398" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="end" id="ci-en-US">[+5.82%, +6.69%]</text>
+  <rect x="42" y="429" width="1276" height="98" fill="#FFFFFF" />
+  <text x="53" y="475" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Hindi</text>
+  <text x="53" y="500" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">hi-IN</text>
+  <rect x="204" y="436" width="1" height="84" fill="#42586B" />
+  <rect x="205" y="446" width="351.257902" height="24" fill="#436794" id="bar-hi-IN0" />
+  <text x="567.2579018157364" y="466" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" id="value-hi-IN0">54.04</text>
+  <rect x="205" y="485" width="63.253699" height="24" fill="#007564" id="bar-hi-IN1" />
+  <text x="279.25369872225957" y="505" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" id="value-hi-IN1">9.73</text>
+  <text x="1305" y="472" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="end" id="delta-hi-IN">−81.99%</text>
+  <text x="1305" y="502" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="end" id="ci-hi-IN">[−82.12%, −81.86%]</text>
+  <rect x="42" y="533" width="1276" height="98" fill="#EFF4F7" />
+  <text x="53" y="579" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Kannada</text>
+  <text x="53" y="604" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">kn-IN</text>
+  <rect x="204" y="540" width="1" height="84" fill="#42586B" />
+  <rect x="205" y="550" width="675.210995" height="24" fill="#436794" id="bar-kn-IN0" />
+  <text x="891.2109952925354" y="570" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" id="value-kn-IN0">103.88</text>
+  <rect x="205" y="589" width="70.610457" height="24" fill="#007564" id="bar-kn-IN1" />
+  <text x="286.6104572965703" y="609" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" id="value-kn-IN1">10.86</text>
+  <text x="1305" y="576" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="end" id="delta-kn-IN">−89.54%</text>
+  <text x="1305" y="606" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="end" id="ci-kn-IN">[−89.62%, −89.46%]</text>
+  <rect x="42" y="637" width="1276" height="98" fill="#FFFFFF" />
+  <text x="53" y="683" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start">Tamil</text>
+  <text x="53" y="708" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">ta-IN</text>
+  <rect x="204" y="644" width="1" height="84" fill="#42586B" />
+  <rect x="205" y="654" width="762.676866" height="24" fill="#436794" id="bar-ta-IN0" />
+  <text x="978.6768661735038" y="674" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" id="value-ta-IN0">117.33</text>
+  <rect x="205" y="693" width="68.138534" height="24" fill="#007564" id="bar-ta-IN1" />
+  <text x="284.1385339609953" y="713" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" text-anchor="start" id="value-ta-IN1">10.48</text>
+  <text x="1305" y="680" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" text-anchor="end" id="delta-ta-IN">−91.07%</text>
+  <text x="1305" y="710" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="end" id="ci-ta-IN">[−91.14%, −90.99%]</text>
+  <text x="52" y="776" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" text-anchor="start">Both pipelines receive the same NFC text without added special tokens. Each retains its native preprocessing.</text>
+  <text x="52" y="816" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start">XLM-R is an encoder. A generator needs a compatible tokenizer. Fewer tokens alone cannot establish cost savings.</text>
+  <text x="52" y="860" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Pointwise 95% percentile intervals use 10,000 paired ID resamples. Shared templates may narrow the intervals.</text>
+  <text x="52" y="893" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Part A results   /   tokenizer_comparison.csv, language_summary.csv and paired_statistics.json</text>
+</svg>

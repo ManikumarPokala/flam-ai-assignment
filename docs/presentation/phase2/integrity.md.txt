@@ -1,0 +1,35 @@
+# Phase 2 integrity migration
+
+From the repository root, run this read-only check with Python 3.10 or later. It needs no Git history, external PDF, model downloads or third-party packages. Preserve LF endings when checking out the files.
+
+~~~sh
+python3 -B docs/presentation/verify_integrity.py
+~~~
+
+A successful run checks 43 original files and the complete Phase 2 inventory. It exits nonzero on a mismatch. Investigate the named path before making changes. Never refresh the baseline to clear an error.
+
+## Two approved changes
+
+The [original manifest](presentation/evidence-manifest.json) remains byte-for-byte unchanged. The verifier compares 41 files in place. For the other two it hashes the archived bytes against the original entries and separately checks the live files against the [post-baseline record](presentation/post-baseline.json).
+
+| Baseline copy | Current file | Reason |
+|---|---|---|
+| [Original README](presentation/baseline/README.md.txt) | [README](../README.md) | Replace the outdated completion status with the reviewed A–C overview, evidence links and reproduction guidance. |
+| [Original disclosure](presentation/baseline/AI_USAGE.md.txt) | [AI disclosure](../AI_USAGE.md) | Consolidate AI assistance, mistakes and verification limits across the assignment and supplementary work. |
+
+The archived files are verbatim historical text. Their links and instructions refer to the original root location. Inspect the changes with standard tools. Each diff should show changes and return status 1.
+
+~~~sh
+diff -u docs/presentation/baseline/README.md.txt README.md
+diff -u docs/presentation/baseline/AI_USAGE.md.txt AI_USAGE.md
+~~~
+
+## What the check covers
+
+The [verifier](presentation/verify_integrity.py) pins both manifest digests. The second manifest records the old hashes of the evidence index and four figure scripts for provenance. Their current versions share the same integrity check. The supplements table pins their current bytes, the five SVGs and other supplementary files. To avoid circular hashing, the verifier digest covers its source with only the 64 characters of the embedded post-baseline digest replaced by ASCII zeros. The actual pin must separately match the post-baseline file.
+
+The inventory covers regular files by relative path and content. It excludes root Git metadata, the root virtual environment, Python cache directories and .DS_Store files. Extra files, missing files and symlinks in scope fail. Empty directories, permissions, Git history and staging state are outside this check. The inventory describes this phase. Later cleanup requires a separately reviewed inventory change.
+
+## Trust boundary
+
+Compare the verifier's SHA-256 with an independently retained review digest before executing unfamiliar code. A coordinated replacement of the verifier and manifests cannot be detected from the checkout alone. The check establishes byte consistency with the reviewed snapshot. It does not rerun experiments or establish scientific correctness. See the [evidence index](evidence-index.md) for separate numerical checks.

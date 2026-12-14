@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1570" viewBox="0 0 1360 1570" role="img" aria-labelledby="title desc">
+  <title id="title">Part C: A prompt-only trial for more conversational replies</title>
+  <desc id="desc">Proposed plan. One reviewer scores Hindi and Kannada separately. Pilot on Day 1, stop or proceed on Day 14 and review launch on Day 21. Four other languages stay unchanged.</desc>
+  <!-- Rebuild with python3 -B docs/presentation/conversational_strategy.py -->
+  <rect x="0" y="0" width="1360" height="1570" fill="#FFFFFF" />
+  <rect x="0" y="0" width="1360" height="157" fill="#102941" />
+  <text x="52" y="40" fill="#89E4CA" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700">FLAM   /   PART C     •     CONVERSATIONAL AI     /     PROPOSED EVALUATION</text>
+  <text x="50" y="96" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700">Test a conversational prompt on the existing model</text>
+  <text x="52" y="133" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400">Six languages are in scope. One reviewer can judge tone in two. No quality or latency results are available.</text>
+  <text x="52" y="209" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">01</text>
+  <text x="112" y="209" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700">Constraints for the three-week launch review</text>
+  <text x="52" y="254" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">One NVIDIA A100 80 GB</text>
+  <text x="52" y="287" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400">Two weeks, no external API budget</text>
+  <text x="484" y="254" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">One native reviewer</text>
+  <text x="484" y="287" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400">Hindi and Kannada only, up to 10 h/week</text>
+  <text x="934" y="254" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700">Day 21 launch review</text>
+  <text x="934" y="287" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400">Finish human scoring by Day 14</text>
+  <text x="52" y="351" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">02</text>
+  <text x="112" y="351" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700">Which intervention fits the review window?</text>
+  <rect x="42" y="374" width="1276" height="56" fill="#DEF5ED" />
+  <text x="57" y="410" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">Prompt-only adaptation</text>
+  <text x="400" y="410" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">Test first</text>
+  <text x="550" y="410" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">No training pairs needed. Each language can revert independently.</text>
+  <rect x="42" y="434" width="1276" height="56" fill="#EEF3F7" />
+  <text x="57" y="470" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">Synthetic-data SFT</text>
+  <text x="400" y="470" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">Defer</text>
+  <text x="550" y="470" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">Four languages lack native reviewers to check training pairs.</text>
+  <rect x="42" y="494" width="1276" height="56" fill="#EEF3F7" />
+  <text x="57" y="530" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">Rewriter (≤1B parameters)</text>
+  <text x="400" y="530" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">Defer</text>
+  <text x="550" y="530" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">A second pass adds latency and deployment work. Facts may drift.</text>
+  <text x="52" y="585" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">First step</text>
+  <text x="180" y="585" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400">Keep the model fixed. Compare the current prompt with one asking for everyday, respectful phrasing.</text>
+  <text x="180" y="617" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">Preserve names, facts and refusals. Match the user’s register without forcing slang.</text>
+  <text x="52" y="680" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">03</text>
+  <text x="112" y="680" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700">Proposed evaluation and stop rules</text>
+  <rect x="77" y="723" width="3" height="402" fill="#B8D5D0" />
+  <rect x="65" y="718" width="27" height="27" fill="#007564" />
+  <text x="112" y="737" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Day 1 pilot</text>
+  <text x="370" y="737" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Blind-score 10 separate pairs each in Hindi and Kannada.</text>
+  <text x="370" y="770" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">Proceed only with at least 6 wins in each, zero critical regressions and feasible replay timing.</text>
+  <text x="370" y="800" fill="#A73726" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">Otherwise keep the current prompt. Exclude pilot requests from held-out scoring.</text>
+  <rect x="65" y="839" width="27" height="27" fill="#007564" />
+  <text x="112" y="858" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Held-out review</text>
+  <text x="370" y="858" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Score 120 held-out requests per reviewed language in blinded order.</text>
+  <text x="370" y="891" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">A win needs more natural phrasing, suitable politeness and intact meaning. Ties count as zero.</text>
+  <text x="370" y="921" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">Screen all six languages for changes to numbers, URLs and language choice.</text>
+  <rect x="65" y="960" width="27" height="27" fill="#007564" />
+  <text x="112" y="979" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">End of Day 14</text>
+  <text x="370" y="979" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Require at least 72/120 wins (60%) in each reviewed language.</text>
+  <text x="370" y="1012" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">Require zero critical factual or safety regressions in each. Count all 120 pairs per language.</text>
+  <text x="370" y="1042" fill="#A73726" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">Abandon the prompt if either language fails or human review is incomplete.</text>
+  <rect x="65" y="1081" width="27" height="27" fill="#007564" />
+  <text x="112" y="1100" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Day 21 review</text>
+  <text x="370" y="1100" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Consider Hindi and Kannada only if both pass.</text>
+  <text x="370" y="1133" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">Check p95 latency against the existing target at matched load. Keep rollback available.</text>
+  <text x="52" y="1184" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">Keep Tamil, Telugu, Bengali and Marathi unchanged until qualified native review. Automated checks cannot judge tone.</text>
+  <rect x="42" y="1210" width="1276" height="175" fill="#EEF3F7" />
+  <text x="58" y="1247" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">Calculated resource estimates</text>
+  <text x="58" y="1283" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">At 3–4 min/pair, week 1 needs 6–8 h for 20 pilot + 100 held-out pairs. Week 2 needs 7 h–9 h 20 min for 140 pairs.</text>
+  <text x="58" y="1317" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">Total human review takes 13 h–17 h 20 min for 260 pairs, including the pilot. One reviewer limits generalization.</text>
+  <text x="58" y="1351" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">Reserve 8 of 336 GPU-hours for 1,480 local replies. The 19.46 s/reply budget includes overhead. Actual latency is unknown.</text>
+  <text x="52" y="1436" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">04</text>
+  <text x="112" y="1436" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700">When to revisit deferred options</text>
+  <text x="646" y="1436" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700">Suggested future conditions</text>
+  <text x="52" y="1475" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">SFT</text>
+  <text x="182" y="1475" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">Revisit if prompt trials leave recurring tone errors and native reviewers can validate synthetic training pairs.</text>
+  <text x="52" y="1509" fill="#436794" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">Rewriter</text>
+  <text x="182" y="1509" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">Revisit if blind tests show better tone with intact meaning and a matched-load trial meets the p95 target.</text>
+  <text x="52" y="1550" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400">Sources: FLAM AI Intern Assignment, page 3, and partC/memo.md. SFT means supervised fine-tuning.</text>
+</svg>

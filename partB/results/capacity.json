@@ -1,0 +1,19 @@
+{
+  "capacity": {
+    "bytes_per_token": 114688,
+    "bytes_per_sequence": 469762048,
+    "weights_bytes": 8400000000,
+    "kv_budget_bytes": 12080000000,
+    "full_sequences": 25,
+    "fractional_sequences": 25.71514674595424,
+    "token_slots": 105329
+  },
+  "two_serial_waves_of_24": {
+    "predicted_seconds": 122.32,
+    "seconds_saved": 29.09,
+    "generated_per_s": 200.91563113145847,
+    "gain_pct": 23.781883584041857
+  },
+  "max_abs_rate_error": 0.19324227174694464,
+  "p95_above_wall_count": 12
+}
