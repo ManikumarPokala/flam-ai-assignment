@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pdf binary
+# Preserve the two original CRLF files byte for byte across checkouts.
+bench/bench_log.csv -text
+partA/results/counts.csv -text

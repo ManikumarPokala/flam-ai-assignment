@@ -12,3 +12,7 @@ OpenAI Codex helped interpret the assignment, inspect the starter files, write a
 ## Limits of the checks
 
 Codex used file hashes, repeated runs, separate aggregation code and arithmetic checks to verify the [saved evidence](docs/evidence-index.md). Some checks share tokenizer libraries. They cannot establish translation equivalence, conversational quality or production savings. No independent native-language evaluation is claimed.
+
+## Follow-up review · 14 December
+
+OpenAI Codex performed a fresh replay, diagnosed and fixed a local module shadowing Python’s statistics library, and added the text-input mode, task-mix check, prompt-residency bounds and temporary rebuild. It revised the memos, figures, documentation and checks. The earlier AI-generated pilot rule would have discarded about 60% of trials at the assumed win rate under independence. The [calculation](docs/evidence-index.md#c-conversational-ai) led to removing that early preference cutoff. No assistant-generated replies or human scores are presented as evidence.

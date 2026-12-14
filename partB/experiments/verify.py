@@ -57,6 +57,13 @@ def verify():
     print("Long 24 direct and share", float(good[24]), float(F(long[24]["reported_tok_s"])/8))
     print("Batch 16 short to long change (%)", float(100*(good[16]*F("13.91")/(16*256)-1)))
     print("KV capacity inferred from batch 24", 24/0.93)
+    slots = budget // token
+    prompt = int(long[24]["prompt_len"])
+    print(f"{slots:,} KV slots, enough for {slots // prompt} complete prompts before decoding")
+    for batch in (24, 26, 30, 32, 48):
+        print(f"Batch {batch}: {batch * prompt * token:,} B prompt KV, "
+              f"{slots // batch - prompt:+} token slots/request after prefill (before model length cap)")
+    print("Extra time available before two waves tie batch 48 (s)", float(F(long[48]["wall_clock_s"]) - duration))
 
 
 if __name__ == "__main__":

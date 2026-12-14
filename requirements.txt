@@ -1,2 +1,2 @@
-tiktoken
-transformers
+-r partA/requirements-a3.txt
+# Only the starter's optional hf: path needs transformers. The audit uses tokenizers directly.

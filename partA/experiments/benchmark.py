@@ -1,8 +1,10 @@
 """Count both tokenizers on each frozen, matched MASSIVE request."""
+import argparse
 import csv
 import hashlib
 import json
 import subprocess
+import tempfile
 import unicodedata
 from pathlib import Path
 
@@ -20,8 +22,14 @@ LOCALES = ("en-US", "hi-IN", "kn-IN", "ta-IN")
 def encoders():
     path = A.parent / ".venv/xlmr.json"
     if not path.exists():
-        subprocess.run(["curl", "-fsSL", "--max-filesize", "15000000", "--retry", "2",
-                        URL, "-o", str(path)], check=True)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=path.parent) as folder:
+            temp = Path(folder) / path.name
+            subprocess.run(["curl", "-fsSL", "--max-filesize", "15000000", "--retry", "2",
+                            "--max-time", "120", URL, "-o", str(temp)], check=True)
+            if hashlib.sha256(temp.read_bytes()).hexdigest() != SHA:
+                raise ValueError("Unexpected downloaded tokenizer digest")
+            temp.replace(path)
     if hashlib.sha256(path.read_bytes()).hexdigest() != SHA:
         raise ValueError("Unexpected tokenizer digest")
     xlmr = Tokenizer.from_file(str(path))
@@ -31,6 +39,15 @@ def encoders():
     assert (gpt.n_vocab, xlmr.get_vocab_size(), xlmr.token_to_id("<unk>")) == (50257, 250002, 3)
     assert xlmr.encode("hello", add_special_tokens=False).ids == [33600, 31]
     return gpt, xlmr
+
+
+def count(text, gpt, xlmr):
+    ids = xlmr.encode(text, add_special_tokens=False).ids
+    if not ids or {0, 1, 2, 250001}.intersection(ids):
+        raise ValueError("XLM-R produced no pieces or a reserved control token")
+    return dict(words=len(text.split()), codepoints=len(text),
+                graphemes=len(regex.findall(r"\X", text)), gpt2=len(gpt.encode_ordinary(text)),
+                xlmr=len(ids), unknown=ids.count(3))
 
 
 def run():
@@ -45,11 +62,7 @@ def run():
         for lang in LOCALES:
             s = r[lang]
             assert s.strip() and unicodedata.is_normalized("NFC", s)
-            ids = xlmr.encode(s, add_special_tokens=False).ids
-            assert ids and not {0, 1, 2, 250001}.intersection(ids)
-            counts.append(dict(id=r["id"], locale=lang, words=len(s.split()), codepoints=len(s),
-                               graphemes=len(regex.findall(r"\X", s)), gpt2=len(gpt.encode_ordinary(s)),
-                               xlmr=len(ids), unknown=ids.count(3)))
+            counts.append(dict(id=r["id"], locale=lang, **count(s, gpt, xlmr)))
     with (A/"results/tokenizer_comparison.csv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=counts[0], lineterminator="\n")
         writer.writeheader()
@@ -57,5 +70,24 @@ def run():
     print(len(counts), "paired rows", sum(r["unknown"] for r in counts), "unknown pieces")
 
 
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--text", action="append", help="Count one NFC input without writing results. Repeatable.")
+    args = parser.parse_args()
+    if args.text is None:
+        run()
+        return
+    if any(not s.strip() for s in args.text):
+        parser.error("each --text must contain non-whitespace text")
+    models = encoders()
+    for raw in args.text:
+        text = unicodedata.normalize("NFC", raw)
+        try:
+            result = count(text, *models)
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(json.dumps(dict(text=text, **result), ensure_ascii=False))
+
+
 if __name__ == "__main__":
-    run()
+    main()

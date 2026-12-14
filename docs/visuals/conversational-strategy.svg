@@ -29,7 +29,7 @@
   <rect x="42" y="494" width="1276" height="56" fill="#EEF3F7" />
   <text x="57" y="530" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700">Rewriter (≤1B parameters)</text>
   <text x="400" y="530" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">Defer</text>
-  <text x="550" y="530" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">A second pass adds latency and deployment work. Facts may drift.</text>
+  <text x="550" y="530" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">A second pass adds generation work. Facts may drift.</text>
   <text x="52" y="585" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700">First step</text>
   <text x="180" y="585" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400">Keep the model fixed. Compare the current prompt with one asking for everyday, respectful phrasing.</text>
   <text x="180" y="617" fill="#42586B" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">Preserve names, facts and refusals. Match the user’s register without forcing slang.</text>
@@ -39,8 +39,8 @@
   <rect x="65" y="718" width="27" height="27" fill="#007564" />
   <text x="112" y="737" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Day 1 pilot</text>
   <text x="370" y="737" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Blind-score 10 separate pairs each in Hindi and Kannada.</text>
-  <text x="370" y="770" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">Proceed only with at least 6 wins in each, zero critical regressions and feasible replay timing.</text>
-  <text x="370" y="800" fill="#A73726" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">Otherwise keep the current prompt. Exclude pilot requests from held-out scoring.</text>
+  <text x="370" y="770" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">Check timing and calibrate scoring. Stop for critical regressions or infeasible timing.</text>
+  <text x="370" y="800" fill="#A73726" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400">Exclude pilot requests from the decision. Judge tone on the larger held-out sample.</text>
   <rect x="65" y="839" width="27" height="27" fill="#007564" />
   <text x="112" y="858" fill="#007564" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Held-out review</text>
   <text x="370" y="858" fill="#102941" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">Score 120 held-out requests per reviewed language in blinded order.</text>
