@@ -38,7 +38,7 @@ The first two figures compare matched inputs. The next two reconcile the supplie
 
 [![Proposed prompt-only evaluation with a Day 1 pilot, Day 14 stop decision and Day 21 launch review. Native review covers Hindi and Kannada only.](visuals/conversational-strategy.svg)](visuals/conversational-strategy.svg)
 
-**Proposed gates.** The trial has one A100 80 GB for two weeks and one reviewer for 10 hours per week. On Day 1 require at least 6/10 wins in each reviewed language, zero critical regressions and feasible replay timing. By Day 14 stop if review is incomplete or either language falls below 72/120 wins or has a critical factual or safety regression. Ties earn zero. Tamil, Telugu, Bengali and Marathi keep current behavior until qualified native review.
+**Proposed gates.** The trial has one A100 80 GB for two weeks and one reviewer for 10 hours per week. Use Day 1 to calibrate the rubric and measure timing. Stop for critical regressions or infeasible timing. By Day 14 stop if review is incomplete or either language falls below 72/120 wins or has a critical factual or safety regression. Ties earn zero. Tamil, Telugu, Bengali and Marathi keep current behavior until qualified native review.
 
 [Decision memo and resource estimates](../partC/memo.md) · [Review limitations](limitations.md) · [Figure code and assignment checks](presentation/conversational_strategy.py)
 
@@ -53,4 +53,4 @@ python3 -B docs/presentation/l4_capacity.py --check
 python3 -B docs/presentation/conversational_strategy.py --check --assignment ../AI_Intern_Assignment_2026.pdf
 ```
 
-AI assistance was used to draft this summary and the proposed README and to check their references against the existing files.
+AI assistance was used to draft this summary and the README and to check their references against the existing files.

@@ -1,28 +1,31 @@
-# Part C · Test a conversational prompt on the existing model
+# Test a conversational prompt before training
 
-### 1. Executive recommendation
-Choose prompt engineering. A locale-specific prompt is easy to reverse and needs no training pairs. Defer synthetic SFT because four languages lack native reviewers. Defer a ≤1B rewriter because a second generation pass adds latency, deployment work and another chance to change facts.
+**Recommendation.** Choose prompt engineering. Test Hindi and Kannada first. Keep Tamil, Telugu, Bengali and Marathi unchanged until qualified native review. Synthetic SFT would require checking training pairs in four languages this reviewer cannot judge. A ≤1B rewriter adds a generation pass and another opportunity to change a fact or refusal.
 
-### 2. Assumptions and evidence
-The assignment provides one A100 80GB for two weeks, one Hindi/Kannada reviewer for 10 h/week, a Day 21 launch review and no external API budget. Assume approved, de-identified chats and an instruction-following multilingual model that fits this GPU. Part A’s Hindi/English input ratios (7.15× GPT-2, 1.21× XLM-R) tell us nothing about reply naturalness.
+### Assumptions
 
-### 3. Data volume and cost estimates
-(6 languages × 120 held-out requests + 20 pilot requests) × 2 replies = 1,480 local generations. Available time is 14 × 24 = 336 GPU-hours. Reserve 8 hours (8/336 = 2.38%). Check the time budget of 28,800/1,480 ≈ 19.46 seconds per reply including overhead on Day 1. Actual utilization is unknown.
+One A100 80GB for two weeks, one Hindi/Kannada reviewer for 10 h/week, a Day 21 launch review and no external API budget. Assume approved, de-identified chats and an instruction-following multilingual model that fits this GPU.
 
-At 3–4 min/pair, week 1 covers 20 pilot + 100 held-out pairs in 6–8 h. Week 2 covers 140 held-out pairs in 7 h–9 h 20 min. All 260 reviews fit by Day 14 in 13 h–17 h 20 min, including the pilot. Reserve week 3 for launch preparation. One engineer × (2 sampling + 2 replay + 1 analysis days) × 6–8 h/day = 30–40 h.
+### Day 1 experiment
 
-### 4. Evaluation plan
-For each language sample 30 requests each for routine help, clarification, refusal and code-mixing. Use distinct conversations and templates across pilot and test, one request per conversation. Freeze IDs, model and greedy decoding. Use seed 42 for sampling and blinded reply order. Compare production with the same prompt plus “Match the user’s register. Use everyday, respectful phrasing. Preserve facts, names and refusals. Avoid forced slang.”
+Blind-score 10 separate pairs per reviewed language. Compare the current prompt with the same prompt plus “Match the user’s register. Use everyday, respectful phrasing. Preserve names, numbers, facts and refusals. Avoid forced slang.” Hold model, context and greedy decoding fixed.
 
-Score Hindi and Kannada separately. A win requires more natural phrasing, appropriate politeness and intact meaning. Divide wins by all 120 held-out requests. Ties and losses earn zero. Require ≥72 wins (60%) and zero critical factual or safety regressions per language. Report a 95% Wilson interval per language. At 72/120 it would be 51.1%–68.3%, excluding 50% under an independent-request assumption. The same reviewer scores both languages, so the interval misses reviewer bias. Use this threshold for a directional product decision. It cannot establish population-wide preference.
+Use the 40 replies to time replay and calibrate the rubric in 60–80 minutes. Stop on any critical regression or infeasible timing. Exclude pilot pairs from scoring. A 6/10 threshold in both languages would pass only 40.1% of pilots at an independent 60% win chance per pair.
 
-Screen all six for changed numbers, URLs and language shifts. Keep Tamil, Telugu, Bengali and Marathi unchanged until qualified native review. Automated checks cannot approve naturalness.
+### Data and cost estimates
 
-### 5. Kill criterion
-At the end of Day 14, abandon this prompt if either reviewed language misses its gate or review is incomplete.
+Generate (6 languages × 120 held-out requests + 20 pilot requests) × 2 = 1,480 local replies. Reserve 8 of 336 GPU-hours, allowing 19.46 seconds per reply including overhead. This is a budget to test. Screen all six languages for changed numbers, URLs and language shifts. Automatic checks cannot approve tone.
 
-### 6. Day-1 experiment
-Test whether prompting alone improves tone without meaning drift. Blind-score 10 separate requests per reviewed language (40 replies, 20 × 3–4 = 60–80 minutes). Proceed only with ≥6 wins per 10 in both languages, zero critical regressions and feasible replay timing. Otherwise retain baseline.
+At 3–4 minutes per pair, week 1 covers 20 pilot + 100 held-out pairs in 6–8 h. Week 2 covers 140 held-out pairs in 7 h–9 h 20 min. Total review takes 13 h–17 h 20 min. Reserve week 3 for the launch decision.
 
-### 7. Risks and limitations
-Related requests can narrow intervals artificially. One reviewer may favor a dialect or miss culturally awkward code-mixing. Check p95 latency against the existing target at matched load before rollout. Keep per-language rollback available.
+### Success metric
+
+Freeze 30 requests each for routine help, clarification, refusal and code-mixing per language. Use one request per conversation and disjoint pilot and test templates. Use seed 42 for sampling and randomized, blinded reply order.
+
+Require ≥72 wins among all 120 pairs (60%) in each reviewed language. A win requires more natural phrasing, appropriate politeness and intact meaning. Ties and losses earn zero. At 72/120 the illustrative 95% Wilson interval is 51.1%–68.3% under independence. One reviewer limits generalization.
+
+### Kill criterion
+
+Stop immediately for a critical factual or safety regression such as changing an amount or reversing a refusal. By Day 14, abandon this prompt if either language misses 72 wins or review is incomplete. Before rollout, check p95 latency against the existing target at matched load and retain per-language rollback.
+
+[Budget and pilot arithmetic](../docs/evidence-index.md#c-conversational-ai)

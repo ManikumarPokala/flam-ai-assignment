@@ -29,4 +29,4 @@ Supplementary synthesis of the [engineering notebook](../NOTEBOOK.md) and [evide
 | C · Defer synthetic supervised fine-tuning. | [Reviewer coverage](../partC/memo.md) leaves four languages without native validation of synthetic pairs. | Training might address persistent style errors. Reconsider if prompt errors persist and qualified reviewers can vet the data. |
 | C · Defer a rewriter of at most 1B parameters. | A [second pass](../partC/memo.md) adds deployment work and risks factual drift. | Reconsider if blind tests preserve meaning and improve tone within the p95 target. No comparative timing exists. |
 
-The last two reconsideration conditions are [supplementary proposals](visuals/conversational-strategy.svg). The approved Day 1 and Day 14 rules remain in the memo.
+The last two reconsideration conditions are [supplementary proposals](visuals/conversational-strategy.svg). The revised memo uses Day 1 for calibration and Day 14 for the preference decision.

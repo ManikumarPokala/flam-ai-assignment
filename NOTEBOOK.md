@@ -136,3 +136,31 @@ All checks passed, including all eight prior result hashes. Await memo review. N
 ### 22:53:16–22:54:03 IST — Part C review revision
 
 Reread PDF page 3. It specifies one A100 only, superseding the two-scenario draft. Checked the example interval with `python3 -c 'p=.6;n=120;z=1.96;print([(p+z*z/(2*n)+s*z*(p*(1-p)/n+z*z/(4*n*n))**.5)/(1+z*z/n) for s in (-1,1)])'`. The illustrative 95% Wilson limits are 51.1% and 68.3%. Ties stay in the denominator. Week one includes the pilot and tops out at 120 × 4 = 480 minutes. Week two tops out at 140 × 4 = 560 minutes. Both fit before Day 14. Rendered and visually checked the one-page PDF with PyMuPDF. Ran `shasum -a 256 -c .venv/c.before` and all eight earlier results matched. No preference scores were collected.
+
+## 14 December 2026 · Reproduction review
+
+Follow-up entries are in run order. The 13 December commands above retain historical filenames. The current bootstrap script is [paired_stats.py](partA/experiments/paired_stats.py).
+
+### 1. Would a clean checkout reproduce the audit?
+
+Verified the original 67-file inventory with `python3 -B docs/presentation/verify_integrity.py`, compared all six starter files with the ZIP, and reproduced the 5.89× headline in a Python 3.12.16 environment. The saved line checks passed, but `.venv/bin/python partA/experiments/audit.py` failed before printing a row. Python imported the adjacent bootstrap module as `statistics` and could not find `mean`. The original A2 run preceded the addition of that file.
+
+Renamed the local statistics.py to paired_stats.py and ran the exact same audit command. All eight variants now printed, from 5.887148 at baseline to 6.113730 combined. The A2 CSV and JSON matched their old bytes. The [full replay](README.md#reproduce-the-results) now exercises regeneration from empty output directories.
+
+### 2. Is the result driven by a few tasks or by longer Hindi words?
+
+Ran `python3 -B partA/experiments/sensitivity.py` and repeated it with `--scenario 5`. Non-space code points per word went from 4.2131 in English to 3.8371 in Hindi on matched tasks. The report's premise fails on this sample. Dropping each scenario in turn left the XLM-R ratio in 1.1977–1.2238. Looking within scenarios gave a surprise. Scenario 5 alone reversed the direction, 816/853 = 0.9566. Request 47 changes the country. Treat the range as an exploratory stress test and keep the full sample as primary.
+
+Ran the [two-input example](README.md#reproduce-the-results) on ID 0. Both inputs have eight whitespace fields. GPT-2 returned 8 and 53 tokens, XLM-R 8 and 9. The optional text path shares the benchmark counter and writes no result rows.
+
+### 3. Must overload wait for the last decode step?
+
+Ran `python3 -B partB/experiments/verify.py`. At 32, prompts alone require 13,153,337,344 B against 12,080,000,000 B. The estimated budget fits 29 prompts versus 25 full contexts. Added the unmeasured 26/30 comparison as a way to distinguish admission pressure from later KV growth. No event timings are present.
+
+### 4. Is a ten-pair preference screen fair to the proposed prompt?
+
+Ran `python3 -B docs/presentation/conversational_strategy.py --check`. At a hypothetical independent 60% win probability, a 6/10 cutoff passes 63.31% of single-language pilots and only 40.08% jointly. Removed the small-sample preference veto. Use Day 1 for safety, timing and scoring calibration. Keep the 72/120 rule on separate held-out requests. No reviewer scores were observed.
+
+### 5. Can regenerated evidence be compared without changing it?
+
+Ran `.venv/bin/python -B verify.py --rebuild --fetch-corpus` in a fresh replay environment. Both corpus files and all eight numerical outputs matched the earlier bytes. The previous snapshot remains in Git history, including its draft archives. The current [inventory](docs/integrity.md) verifies a single checkout. The two one-page PDFs are renderings of the Markdown decisions.

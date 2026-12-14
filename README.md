@@ -1,49 +1,46 @@
-# FLAM AI Intern Assignment
+# The Audit · Tokenization and serving at Flam
 
-How much input does the same assistant task require across languages? How much useful output can a GPU deliver under load? Which conversational change can a small team responsibly evaluate before launch?
+**Keep the current routes. Test a 24-request cap for long prompts. Pilot a conversational prompt in Hindi and Kannada.** The [original report](REPORT_v0.md) reproduces its headline fertility ratio, but the evidence changes what we should do with it.
 
-This submission audits the [starter report](REPORT_v0.md), compares tokenizers on matched requests, reconciles supplied serving logs and proposes a three-week conversational evaluation. The conversational trial remains a proposal.
+| Decision | Evidence | What would change the decision |
+|---|---|---|
+| [A · Routing](partA/analysis.md) | For 2,974 matched requests, Hindi uses **7.15×** the English input tokens with GPT-2 and **1.21×** with XLM-R. | A compatible generator reduces full cost per successful request at comparable quality and latency. [One-page memo](partA/recommendation.pdf) |
+| [B · Capacity](partB/analysis.md) | From batch 24 to 48, generated throughput falls **200.92 → 162.31 tokens/s**. The count of preempted sequences rises from 0 to 23. | Replay identical bursts with admission capped at 24. Include queue time and check whether KV-driven preemptions and wall time both fall. |
+| [C · Reply style](partC/memo.md) | One reviewer can cover two languages. The proposed pilot checks safety and feasibility. No quality trial has run. | Require **72/120** blinded wins in each reviewed language with zero critical regressions. The other four languages stay unchanged pending native review. [One-page memo](partC/memo.pdf) |
 
-## Findings and deliverables
+## One request, two tokenizers
 
-### A · Compare input volume per matched request
+[Request 0](partA/corpus/test.jsonl#L1) has eight whitespace words in each language. Its token counts show why a per-word ratio alone cannot set a serving budget.
 
-The [original script](fertility.py) counts empty fields between repeated spaces. Correcting whitespace handling fixes that denominator, but the starter samples still cover different topics. The [controlled audit](partA/analysis.md) separates the counting bug from choices about casing, normalization and aggregation.
+| Input | Words | GPT-2 | XLM-R |
+|---|---:|---:|---:|
+| wake me up at five am this week | 8 | 8 | 8 |
+| मुझे इस सप्ताह सुबह पांच बजे जगा दो | 8 | 53 | 9 |
 
-The [MASSIVE 1.1 corpus](partA/corpus/README.md) aligns 2,974 request IDs across English, Hindi, Kannada and Tamil. Resampling IDs together preserves pairing in the [bootstrap comparisons](partA/results/paired_statistics.json). In the [language summaries](partA/results/language_summary.csv), Hindi averaged **7.15×** the English input tokens per request with GPT-2 and **1.21×** with XLM-R.
+Across [all four locales](partA/results/language_summary.csv), use **mean input tokens per matched request** to estimate input volume. Even the task mix matters. XLM-R’s Hindi/English ratio falls below one in [one of 18 scenarios](partA/analysis.md#could-the-task-mix-reverse-the-result). XLM-R is an encoder. These counts do not demonstrate a cheaper generative model.
 
-[Routing recommendation](partA/recommendation.md) · Keep current routing while testing compatible generative models on representative traffic. An encoder tokenizer’s counts alone cannot predict serving cost or conversational quality.
+## Reproduce the results
 
-### B · Separate prompt processing from generated output
+From a clean checkout, use Python 3.10+ without optimization for the offline check. It verifies file digests, calculates ratios from saved counts, checks all 13 serving rows, rebuilds five figures in memory and checks the proposal arithmetic. No GPU, packages or network required.
 
-On the 24 GB NVIDIA L4, the [calculated KV budget](partB/results/capacity.json) holds about **25 full 4,096-token sequences**. In the [supplied logs](bench/bench_log.csv), batch 24 was the largest tested long-context batch with zero reported preemptions.
+```sh
+python3 -B verify.py
+```
 
-The [reconciliation](partB/analysis.md) divides generated tokens by elapsed time. At a fixed 3,584-token prompt and 512-token generation, [generated throughput](partB/results/runs.csv) fell **19.2%** from 200.92 tokens/s at batch 24 to 162.31 tokens/s at batch 48. Use batch 24 as a starting point for load testing. The sweep leaves the exact scheduler mechanism and production optimum open.
+For fresh tokenization, use Python 3.12, curl and network access on first use. The replay writes into a temporary directory and compares all eight result files byte for byte. It caches tokenizer assets for subsequent runs. Add `--fetch-corpus` to rebuild the [MASSIVE subset](partA/corpus/README.md) from four pinned sources too.
 
-### C · Test a reversible prompt change
-
-The [decision memo](partC/memo.md) ([PDF](partC/memo.pdf)) proposes a blinded pilot before committing to fine-tuning or a second model. One reviewer covers Hindi and Kannada. By Day 14 each reviewed language must reach at least **72 wins in 120 held-out comparisons** with zero critical factual or safety regressions. Incomplete review or either language failing ends the trial. Tamil, Telugu, Bengali and Marathi retain existing behavior pending qualified review.
-
-## Review and reproduce
-
-- [Five figures with source data](docs/visual-summary.md) connect each finding to its inputs and calculations.
-- [Evidence index](docs/evidence-index.md) separates read-only verification from commands that overwrite results. Use a disposable copy for regeneration.
-- [Methodology](docs/methodology.md), [limitations](docs/limitations.md) and [retrospective decisions](docs/decision-log.md) explain assumptions and alternatives.
-- [Engineering notebook](NOTEBOOK.md), [AI usage](AI_USAGE.md) and [submission checklist](docs/submission-checklist.md) document the work and its review status.
-
-### Check the supplied results
-
-From the repository root, run the read-only Part B check with Python 3.10+ and assertions enabled. It uses the standard library and supplied logs. No GPU is required.
-
-~~~sh
-python3 -B partB/experiments/verify.py
-~~~
-
-For Part A, the tested environment used Python 3.14.5 and curl. On a fresh checkout, prepare the environment with the [pinned dependencies](partA/requirements-a3.txt).
-
-~~~sh
+```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install -r partA/requirements-a3.txt
-~~~
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -B verify.py --rebuild
+```
 
-The first tokenizer run needs network access for tokenizer assets. See [verification](docs/evidence-index.md#verification) for cached checks and [regeneration](docs/evidence-index.md#regeneration) for scripts that replace saved outputs. Part C has no training or evaluation run to reproduce.
+Try an input without modifying the corpus or results. The two switches below each specify one request.
+
+```sh
+.venv/bin/python -B partA/experiments/benchmark.py \
+  --text 'wake me up at five am this week' \
+  --text 'मुझे इस सप्ताह सुबह पांच बजे जगा दो'
+```
+
+[Evidence and commands](docs/evidence-index.md) · [Five figures](docs/visual-summary.md) · [Notebook](NOTEBOOK.md) · [AI use](AI_USAGE.md) · [Limitations](docs/limitations.md)

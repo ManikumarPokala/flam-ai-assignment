@@ -1,6 +1,6 @@
 # A1 and A2 · What changed the GPT-2 comparison?
 
-The [aligned evaluation corpus](corpus/README.md) is ready for A3. All numbers below describe the original **10 English and 10 Hindi lines**, which fail line alignment. English line 1 describes airport traffic while Hindi line 1 describes morning tea. A request-cost multiplier cannot be inferred from those samples.
+The first table describes the original **10 English and 10 Hindi lines**. They fail a simple alignment check. English line 1 describes airport traffic while Hindi line 1 describes morning tea. A request-cost multiplier cannot be inferred from those samples.
 
 ## Measured contrasts
 
@@ -27,6 +27,17 @@ Run `.venv/bin/python partA/experiments/audit.py` from the root for every row. R
 6. **Seed — harmless for this path.** Hypothesis: changing 1337 to 42 should leave all counts unchanged because no step samples. All 20 lines reproduce and both ratios change by zero. This control says nothing about future randomized sampling.
 
 The combined comparison gives 96/78 and 459/61 tokens per whitespace field. It is a descriptive cross-check. The number 6.113730 still compares different content and cannot replace the draft’s cost estimate.
+
+## Does Hindi have more characters per word here?
+
+Run `python3 -B partA/experiments/sensitivity.py`. Split on whitespace and count code points **inside** the fields, including punctuation. This tests the [draft’s proposed explanation](../REPORT_v0.md) directly. The earlier per-code-point rate includes spaces because it measures the whole encoded string.
+
+| Data | English points / word | Hindi points / word |
+|---|---:|---:|
+| Starter | 379 / 78 = 4.8590 | 238 / 61 = 3.9016 |
+| Matched tasks | 85,472 / 20,287 = 4.2131 | 85,975 / 22,406 = 3.8371 |
+
+The direction is reversed in both samples. On matched tasks Hindi has fewer code points per whitespace word, yet GPT-2 uses 6.4742× as many tokens per word. Word length alone cannot explain this gap. The two draft metrics share a token numerator, so agreement between them gives no independent check on cost.
 
 # A3 · Token counts for matched assistant requests
 
@@ -67,21 +78,39 @@ Each column compares means. Brackets give pointwise 95% intervals. The final col
 
 For each of 10,000 replicates draw 2,974 IDs uniformly with replacement using NumPy 2.5.5 PCG64 seed 20261213. Reuse the same index vector across all eight columns. Recompute ratios of means and differences of means. Take linear 2.5th and 97.5th percentiles. [Full statistics](results/paired_statistics.json) include all language pairs and tokenizer contrasts. The fixed-set counts are exact. Intervals approximate resampling variability assuming exchangeable IDs. Shared templates may make them too narrow. There is no multiplicity adjustment or protection against domain shift, translation errors or locale mismatch.
 
+## Could the task mix reverse the result?
+
+Run these read-only checks on [request counts](results/tokenizer_comparison.csv) joined to the [frozen IDs](corpus/test.jsonl). Each ratio is total Hindi tokens divided by total English tokens for exactly the same IDs.
+
+~~~sh
+python3 -B partA/experiments/sensitivity.py
+python3 -B partA/experiments/sensitivity.py --scenario 5
+~~~
+
+| Hindi / English | All 2,974 IDs | Omit one scenario at a time | Minimum within a scenario | Maximum within a scenario |
+|---|---:|---:|---:|---:|
+| GPT-2 | 7.1505 | 7.0670–7.2130 | 5.6594 (5, n=103) | 8.1921 (6, n=94) |
+| XLM-R | 1.2119 | 1.1977–1.2238 | 0.9566 (5, n=103) | 1.5131 (10, n=62) |
+
+Dropping any one of the 18 scenarios leaves the overall direction intact. Restricting traffic to a single scenario can flip it. In scenario 5, Hindi uses **816** XLM-R tokens to English’s **853**. It is the only scenario below parity for XLM-R. GPT-2 stays above parity in all 18. These are observed extremes selected after inspection. They carry no claim of statistical significance.
+
+The first ID in scenario 5, **47**, asks for the time in Australia in English and in India in Hindi. The same task can have different slots. A decision about a specific country or product feature needs a replay with representative entities and task weights.
+
 ## Cost decision
 
-Use **mean input tokens per matched request** under common ID weights. Multiplying by expected request volume estimates input token volume. Median omits the influence of expensive tails. Words measure segmentation relative to spacing conventions, points measure Unicode representation and graphemes approximate written units. None guarantees equal user work. For XLM-R Tamil versus English, 2.010/1.177 ≈ 1.71× per word, while 10.48/8.03 ≈ 1.31× per matched task. Tamil has fewer whitespace fields across the same requests. Treating those fields as equivalent would overstate the request gap.
+Use **mean input tokens per matched request** under common ID weights. Multiplying by expected request volume estimates input token volume. Median omits the influence of expensive tails. Words measure segmentation relative to spacing conventions, points measure Unicode representation and graphemes approximate written units. None guarantees equal user work. For XLM-R Tamil versus English, the pooled identity is **tokens/request = tokens/word × words/request**. The 1.7076× per-word ratio times 15,510 / 20,287 as many words on the same tasks gives 1.3055× per request. Budgeting directly from the per-word ratio would overstate this gap. The command above prints unrounded-input ratios for all denominators.
 
 GPT-2 wins on English count, XLM-R on the other three. Prioritize testing a compatible multilingual generative model before changing routes. XLM-R is an encoder benchmark. Its vocabulary cannot simply replace a deployed model’s vocabulary. Equal per-token input price and linear charging would carry these percentages into the input charge only. With separate prices, compare input price × mean input tokens plus output price × mean generated tokens and fixed overhead. On self-hosted hardware measure prefill, decode, caching, batching and latency directly. Require comparable task success and actual traffic weights. The current evidence alone does not establish a cheaper production route.
 
 ## Reproduce A3
 
-From the root with Python 3.14.5, curl and the existing .venv. First use requires network access for uncached tokenizer assets. The benchmark verifies the pinned XLM-R file under .venv before loading it.
+Use `.venv/bin/python -B verify.py --rebuild` for a temporary replay after [setup](../README.md#reproduce-the-results). The original run used Python 3.14.5. A Python 3.12.16 replay matched all result bytes. Uncached assets require network access and curl. To check one input without writing results, pass `--text` to [benchmark.py](experiments/benchmark.py). It applies NFC, preserves case and counts internal spaces. The following full regeneration commands overwrite outputs, so run them in a disposable checkout.
 
 ~~~sh
 .venv/bin/python -m pip install -r partA/requirements-a3.txt
 .venv/bin/python partA/scripts/verify.py
 .venv/bin/python partA/experiments/benchmark.py
-.venv/bin/python partA/experiments/statistics.py
+.venv/bin/python partA/experiments/paired_stats.py
 .venv/bin/python partA/scripts/verify_a3.py
 ~~~
 

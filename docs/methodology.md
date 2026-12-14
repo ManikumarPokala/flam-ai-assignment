@@ -1,6 +1,6 @@
 # Reproducing A1 and A2
 
-Run from the unchanged project root with Python 3.14.5, Unicode database 16.0.0 and curl. The scoped requirements pin the direct libraries used here. DuckDB is needed only for rebuilding the corpus. First GPT-2 use may fetch encoding assets.
+The original run used Python 3.14.5, Unicode database 16.0.0 and curl. The [replay](../README.md#reproduce-the-results) also passed on Python 3.12.16. The following commands write outputs, so use a disposable copy. The scoped requirements pin the direct libraries used here. DuckDB is needed only for rebuilding the corpus. First GPT-2 use may fetch encoding assets.
 
 ~~~sh
 .venv/bin/python -m pip install -r partA/requirements.txt

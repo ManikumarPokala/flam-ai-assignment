@@ -1,46 +1,28 @@
-# A4 · Keep current routing while testing multilingual models
+# Keep routes fixed during multilingual trials
 
-### Executive conclusion
+**Decision.** Drop the blanket 6× Hindi budget. Forecast input volume with **mean input tokens per matched request**, weighted to the expected task mix. Multiply by request volume. A word boundary does not represent a fixed amount of user work across languages.
 
-Use **mean input tokens per matched request** to forecast input volume.
-On the same assistant tasks, Hindi averaged 7.15× English with GPT-2
-and 1.21× with XLM-R. A fixed Hindi cost multiplier is unjustified.
+### What the same tasks cost in tokens
 
-### Corrected headline numbers
+Each row covers the same 2,974 MASSIVE request IDs. Parentheses compare each language with English under the same tokenizer. Both encoders received NFC text without added wrapper tokens.
 
-Each mean covers 2,974 matched MASSIVE requests. Parentheses show the
-ratio to English within each tokenizer. Change uses GPT-2 as the base.
-
-| Language | GPT-2 mean | XLM-R mean | Token change |
+| Language | GPT-2 mean | XLM-R mean | Change vs GPT-2 |
 |---|---:|---:|---:|
 | English | 7.56 (1.00×) | 8.03 (1.00×) | +6.25% |
 | Hindi | 54.04 (7.15×) | 9.73 (1.21×) | −81.99% |
 | Kannada | 103.88 (13.75×) | 10.86 (1.35×) | −89.54% |
 | Tamil | 117.33 (15.53×) | 10.48 (1.31×) | −91.07% |
 
-Both tokenizers received the same NFC text without added special tokens.
-Counts include each tokenizer’s native processing. See the
-[means](results/language_summary.csv) and
-[paired intervals](results/paired_statistics.json).
-
-### Routing recommendation
-
-Keep current routes. XLM-R uses fewer tokens for the three Indic locales,
-but its encoder vocabulary cannot replace a generator’s tokenizer.
-Replay representative conversations through candidate multilingual
-generators with their own tokenizers. Require comparable task success
-and latency before comparing full serving costs, including generated
-replies and retries. Switch a locale only if that test shows savings.
-
 ### Biggest caveat
 
-MASSIVE covers short, localized commands. Matching task IDs controls
-intent better than counting words, but wording varies and long dialogue
-histories could change the observed ranking.
+These are short, localized commands. XLM-R’s Hindi/English ratio is 1.21× overall but 0.96× in one of 18 scenarios (103 requests). Even matched tasks can change place names. Production dialogue history, entities and intent weights can change the forecast.
 
-### Production monitoring metric
+### What would change the decision
 
-Track **serving cost per successful request by locale** at a fixed intent
-mix. Divide total serving spend, including failed attempts, by successful
-requests. If fewer input tokens fail to lower this ratio in a controlled
-rollout, revisit the routing decision.
+XLM-R is an encoder. Its vocabulary cannot simply replace a generator’s tokenizer. Replay the same representative conversations through the deployed model and a multilingual generator, each with its own tokenizer and chat template. Switch a locale only if task success and latency remain acceptable and the full cost falls.
+
+### One production metric
+
+Monitor **serving cost per successful request by locale** at a fixed intent mix. Divide all serving spend, including generation, failures and retries, by successful requests. If shorter inputs fail to lower this ratio in a controlled rollout, revisit the route.
+
+[Means](results/language_summary.csv) · [Paired intervals](results/paired_statistics.json) · [Task mix test](analysis.md#could-the-task-mix-reverse-the-result)

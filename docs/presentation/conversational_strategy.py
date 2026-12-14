@@ -9,6 +9,7 @@ assignment whose page 3 was reviewed directly. The PDF is outside the project.
 """
 import argparse
 import hashlib
+from math import comb, sqrt
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -33,38 +34,46 @@ def sha(path):
 
 def check_plan():
     memo = (ROOT/"partC/memo.md").read_text(encoding="utf-8")
-    # Exact evidence anchors. Reconsideration questions are explicitly editorial.
+    held, pilot = 4*30, 2*10
+    replies = 2*(6*held + pilot)
+    week1, week2 = pilot + 100, 140
+    require(week1+week2 == pilot+2*held and max(week1,week2)*4 <= 600, "Review budget")
+
+    # Hypothetical Bernoulli wins, independent both within and across languages.
+    wins = 72
+    p = wins / held
+    pass_one = sum(comb(10, k) * p**k * (1-p)**(10-k) for k in range(6, 11))
+    pass_both = pass_one**2
+    z = 1.96
+    center = p + z*z/(2*held)
+    width = z * sqrt(p*(1-p)/held + z*z/(4*held**2))
+    lo, hi = [(center + sign*width)/(1+z*z/held) for sign in (-1,1)]
+    print(f"Pilot illustration P(>=6 wins): {pass_one:.4%} one, {pass_both:.4%} both")
+    print(f"Wilson interval for {wins}/{held}: {lo:.1%} to {hi:.1%}")
+    print(f"{replies} replies, {8*3600/replies:.2f} s/reply, up to {week1*4}/{week2*4} review minutes")
+
+    def hours(minutes):
+        h, m = divmod(minutes, 60)
+        return f"{h} h" + (f" {m} min" if m else "")
+
     for phrase in (
-        "Choose prompt engineering", "easy to reverse and needs no training pairs",
-        "Defer synthetic SFT because four languages lack native reviewers",
-        "≤1B rewriter because a second generation pass adds latency, deployment work and another chance to change facts",
-        "one A100 80GB for two weeks", "one Hindi/Kannada reviewer for 10 h/week",
+        "Choose prompt engineering", "≤1B rewriter adds a generation pass",
+        "One A100 80GB for two weeks", "one Hindi/Kannada reviewer for 10 h/week",
         "Day 21 launch review and no external API budget", "30 requests each",
         "one request per conversation", "blinded reply order", "intact meaning",
-        "Ties and losses earn zero", "zero critical factual or safety regressions per language",
-        "Keep Tamil, Telugu, Bengali and Marathi unchanged until qualified native review",
-        "At the end of Day 14, abandon this prompt if either reviewed language misses its gate or review is incomplete",
-        "≥6 wins per 10 in both languages, zero critical regressions and feasible replay timing",
-        "p95 latency against the existing target at matched load", "per-language rollback",
-        "Screen all six for changed numbers, URLs and language shifts", "95% Wilson interval per language",
-    ):
-        require(phrase in memo, phrase)
-    held, pilot = 4*30, 2*10
-    replies = 2*(6*held+pilot)
-    week1, week2 = pilot+100, 140
-    require(week1+week2 == pilot+2*held and max(week1,week2)*4 <= 600, "Review budget")
-    def hours(minutes):
-        h,m = divmod(minutes,60)
-        return f"{h} h" + (f" {m} min" if m else "")
-    for phrase in (
-        f"{6} languages × {held} held-out requests + {pilot} pilot requests",
-        f"{replies:,} local generations", f"{14*24} GPU-hours",
-        f"Reserve 8 hours (8/336 = {8/336:.2%})", f"{8*3600/replies:.2f} seconds per reply",
-        f"{pilot*2} replies, {pilot} × 3–4 = {pilot*3}–{pilot*4} minutes",
+        "Ties and losses earn zero", "Keep Tamil, Telugu, Bengali and Marathi unchanged",
+        "Blind-score 10 separate pairs", "Stop on any critical regression or infeasible timing",
+        f"pass only {pass_both:.1%}", "Exclude pilot pairs from scoring",
+        f"6 languages × {held} held-out requests + {pilot} pilot requests",
+        f"{replies:,} local replies", f"8 of {14*24} GPU-hours",
+        f"{8*3600/replies:.2f} seconds per reply", f"{pilot*3}–{pilot*4} minutes",
         "20 pilot + 100 held-out pairs in 6–8 h",
         f"{week2} held-out pairs in {hours(week2*3)}–{hours(week2*4)}",
-        f"All {week1+week2} reviews fit by Day 14 in {hours(260*3)}–{hours(260*4)}",
-        f"all {held} held-out requests", f"≥72 wins ({72/held:.0%})",
+        f"Total review takes {hours((week1+week2)*3)}–{hours((week1+week2)*4)}",
+        f"≥{wins} wins among all {held} pairs ({p:.0%})", f"{lo:.1%}–{hi:.1%}",
+        "Stop immediately for a critical factual or safety regression",
+        "By Day 14, abandon this prompt if either language misses 72 wins or review is incomplete",
+        "p95 latency against the existing target at matched load", "per-language rollback",
     ):
         require(phrase in memo, phrase)
     return replies, held
@@ -108,7 +117,7 @@ def figure(replies, held):
     for i,(name,action,reason) in enumerate([
         ("Prompt-only adaptation","Test first","No training pairs needed. Each language can revert independently."),
         ("Synthetic-data SFT","Defer","Four languages lack native reviewers to check training pairs."),
-        ("Rewriter (≤1B parameters)","Defer","A second pass adds latency and deployment work. Facts may drift."),
+        ("Rewriter (≤1B parameters)","Defer","A second pass adds generation work. Facts may drift."),
     ]):
         y=374+60*i
         box(42,y,1276,56,MINT if i==0 else PALE)
@@ -127,8 +136,8 @@ def figure(replies, held):
         text(370,y,label,22,NAVY,True)
 
     stage(737,"Day 1 pilot","Blind-score 10 separate pairs each in Hindi and Kannada.")
-    text(370,770,"Proceed only with at least 6 wins in each, zero critical regressions and feasible replay timing.",20)
-    text(370,800,"Otherwise keep the current prompt. Exclude pilot requests from held-out scoring.",20,STOP)
+    text(370,770,"Check timing and calibrate scoring. Stop for critical regressions or infeasible timing.",20)
+    text(370,800,"Exclude pilot requests from the decision. Judge tone on the larger held-out sample.",20,STOP)
     stage(858,"Held-out review",f"Score {held} held-out requests per reviewed language in blinded order.")
     text(370,891,"A win needs more natural phrasing, suitable politeness and intact meaning. Ties count as zero.",20)
     text(370,921,"Screen all six languages for changes to numbers, URLs and language choice.",20)
@@ -163,8 +172,8 @@ def validate(blob):
     words = " ".join(lines)
     for term in ("One NVIDIA A100 80 GB", "no external API budget", "Hindi and Kannada only",
                  "10 h/week", "No training pairs", "Four languages lack native reviewers",
-                 "≤1B parameters", "latency and deployment work", "Facts may drift",
-                 "10 separate pairs each","at least 6 wins in each","feasible replay timing",
+                 "≤1B parameters", "generation work", "Facts may drift",
+                 "10 separate pairs each","calibrate scoring","infeasible timing",
                  "120 held-out requests per reviewed language","Ties count as zero","End of Day 14",
                  "72/120 wins (60%)","zero critical factual or safety regressions in each",
                  "either language fails or human review is incomplete","Day 21 review",
